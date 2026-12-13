@@ -8,7 +8,23 @@ package mastermind.ihm;
  *
  * @author benja
  */
+import javax.swing.*;
+import java.awt.GridLayout;
+import mastermind.modele.*;
+
 public class FenetreJeu extends javax.swing.JFrame {
+    private Partie partie;
+private final StringBuilder brouillon = new StringBuilder();
+
+private final LigneGraphique[] lignes =
+        new LigneGraphique[Partie.MAX_ESSAIS];
+
+private final PionGraphique[] apercu = new PionGraphique[4];
+
+private final JButton[] boutonsCouleur =
+        new JButton[Combinaison.COULEURS.length()];
+
+private final boolean demonstration;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
 
@@ -16,7 +32,19 @@ public class FenetreJeu extends javax.swing.JFrame {
      * Creates new form FenetreJeu
      */
     public FenetreJeu() {
+        this(false);
+    }
+
+    public FenetreJeu(boolean demonstration) {
+        this.demonstration = demonstration;
+
         initComponents();
+        construireComposants();
+        nouvellePartie();
+
+        pack();
+        setLocationRelativeTo(null);
+    }
     }
 
     /**
