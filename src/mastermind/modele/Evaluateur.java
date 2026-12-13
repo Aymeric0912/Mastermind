@@ -19,10 +19,10 @@ public class Evaluateur {
         int[] resteProposition = new int[6];
 
         for (int i = 0; i < 4; i++) {
-            char s = secret.COULEURS.charAt(i);
-            char p = proposition.COULEURS.charAt(i);
+            String s = secret.couleurA(i);
+            String p = proposition.couleurA(i);
 
-            if (s == p) {
+            if (s.equals(p)) {
                 bienPlaces++;
             } else {
                 resteSecret[Combinaison.COULEURS.indexOf(s)]++;

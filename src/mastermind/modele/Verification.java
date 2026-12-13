@@ -49,8 +49,16 @@ public class Verification {
         Combinaison secret = new Combinaison("RBRV");
         Combinaison proposition = new Combinaison("BRRR");
         Evaluateur.evaluer(secret, proposition);
-        
-    }
 
+java.util.ArrayList<Essai> liste = new java.util.ArrayList<>();
+for (String p : new String[]{"JJOO", "RRRR", "BRRR"}) {
+    Combinaison prop = new Combinaison(p);
+    liste.add(new Essai(prop, Evaluateur.evaluer(secret, prop)));
+}
+Essai e = liste.get(1);
+System.out.println(e.getProposition().getCode() + " / "
+        + e.getResultat().getBienPlaces() + " / " + e.getResultat().getMalPlaces());
+// est attendu : RRRR / 2 / 0        
+    }
     }
 
