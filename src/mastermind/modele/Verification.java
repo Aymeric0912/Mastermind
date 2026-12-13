@@ -49,19 +49,8 @@ public class Verification {
         Combinaison secret = new Combinaison("RBRV");
         Combinaison proposition = new Combinaison("BRRR");
         Evaluateur.evaluer(secret, proposition);
+        
     }
 
-    public static boolean estValide(String saisie) {
-        String s = normaliser(saisie);
-        if (s.length() != 4) {
-            return false;
-        }
-        for (int i = 0; i < s.length(); i++) {
-            if (COULEURS.indexOf(s.charAt(i)) < 0) {
-                return false;
-            }
-        }
-        return true;
     }
 
-}
