@@ -44,7 +44,107 @@ private final boolean demonstration;
 
         pack();
         setLocationRelativeTo(null);
+            private void construireComposants() {
+
+        // Construction du plateau
+        zonePlateau.setLayout(
+                new GridLayout(lignes.length + 1, 1, 0, 3));
+
+        JPanel entete = new JPanel(
+                new GridLayout(1, 7, 4, 0));
+
+        for (String titre : new String[]{
+            "Essai", "P1", "P2", "P3", "P4", "BP", "MP"
+        }) {
+            entete.add(new JLabel(titre, SwingConstants.CENTER));
+        }
+
+        zonePlateau.add(entete);
+
+        for (int i = 0; i < lignes.length; i++) {
+            lignes[i] = new LigneGraphique(i + 1);
+            zonePlateau.add(lignes[i]);
+        }
+
+        // Construction du brouillon
+        zoneBrouillon.setLayout(
+                new GridLayout(1, 4, 3, 0));
+
+        for (int i = 0; i < apercu.length; i++) {
+            apercu[i] = new PionGraphique();
+            zoneBrouillon.add(apercu[i]);
+        }
+
+        // Construction des boutons de couleur
+        zoneCouleurs.setLayout(
+                new GridLayout(2, 3, 3, 3));
+
+        for (int i = 0; i < boutonsCouleur.length; i++) {
+
+            final String code = String.valueOf(
+                    Combinaison.COULEURS.charAt(i));
+
+            JButton bouton = new JButton(code);
+
+            bouton.setBackground(PionGraphique.fond(code));
+            bouton.setForeground(PionGraphique.encre(code));
+            bouton.setOpaque(true);
+
+            bouton.addActionListener(e -> ajouter(code));
+
+            boutonsCouleur[i] = bouton;
+            zoneCouleurs.add(bouton);
+        }
     }
+    }
+    }
+        private void actualiser() {
+
+        int n = partie.getNombreEssais();
+        boolean fini = partie.estTerminee();
+
+        // Actualisation du plateau
+        for (int i = 0; i < lignes.length; i++) {
+            lignes[i].afficher(
+                    i < n ? partie.getEssai(i) : null);
+        }
+
+        // Actualisation du brouillon
+        for (int i = 0; i < apercu.length; i++) {
+
+            String code = i < brouillon.length()
+                    ? brouillon.substring(i, i + 1)
+                    : "";
+
+            apercu[i].afficher(code);
+        }
+
+        // Activation des boutons
+        for (JButton bouton : boutonsCouleur) {
+            bouton.setEnabled(!fini && brouillon.length() < 4);
+        }
+
+        btnRetirer.setEnabled(
+                !fini && brouillon.length() > 0);
+
+        btnValider.setEnabled(
+                !fini && brouillon.length() == 4);
+
+        btnRejouer.setEnabled(fini);
+
+        // Actualisation des informations
+        lblSecret.setText(
+                "Secret : " + partie.getSecretRevele());
+
+        if (!fini) {
+            lblEtat.setText(
+                    "Essai " + (n + 1) + " sur "
+                    + Partie.MAX_ESSAIS);
+        } else if ("gagnee".equals(partie.getEtat())) {
+            lblEtat.setText("Victoire en " + n + " essai(s)");
+        } else {
+            lblEtat.setText("Perdu en " + n + " essais");
+        }
     }
 
     /**
@@ -57,18 +157,18 @@ private final boolean demonstration;
     private void initComponents() {
 
         zonePlateau = new javax.swing.JPanel();
-        zoneCouleur = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        zoneCouleurs = new javax.swing.JPanel();
         zoneBrouillon = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
         lblEtat = new javax.swing.JLabel();
         lblSecret = new javax.swing.JLabel();
         btnRetirer = new javax.swing.JButton();
         btnValider = new javax.swing.JButton();
         btnRejouer = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("mastermind");
+        setTitle("Mastermind");
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         zonePlateau.setBackground(new java.awt.Color(51, 255, 102));
@@ -86,47 +186,33 @@ private final boolean demonstration;
 
         getContentPane().add(zonePlateau, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 470, 450));
 
-        zoneCouleur.setBackground(new java.awt.Color(255, 153, 51));
-        zoneCouleur.setToolTipText("");
+        zoneCouleurs.setBackground(new java.awt.Color(255, 153, 51));
+        zoneCouleurs.setToolTipText("");
 
-        jLabel1.setText("Couleurs");
-
-        javax.swing.GroupLayout zoneCouleurLayout = new javax.swing.GroupLayout(zoneCouleur);
-        zoneCouleur.setLayout(zoneCouleurLayout);
-        zoneCouleurLayout.setHorizontalGroup(
-            zoneCouleurLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(zoneCouleurLayout.createSequentialGroup()
-                .addGap(102, 102, 102)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(108, Short.MAX_VALUE))
+        javax.swing.GroupLayout zoneCouleursLayout = new javax.swing.GroupLayout(zoneCouleurs);
+        zoneCouleurs.setLayout(zoneCouleursLayout);
+        zoneCouleursLayout.setHorizontalGroup(
+            zoneCouleursLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 280, Short.MAX_VALUE)
         );
-        zoneCouleurLayout.setVerticalGroup(
-            zoneCouleurLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(zoneCouleurLayout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 64, Short.MAX_VALUE))
+        zoneCouleursLayout.setVerticalGroup(
+            zoneCouleursLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 80, Short.MAX_VALUE)
         );
 
-        getContentPane().add(zoneCouleur, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, 280, 80));
+        getContentPane().add(zoneCouleurs, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, 280, 80));
 
         zoneBrouillon.setBackground(new java.awt.Color(204, 102, 255));
-
-        jLabel2.setText("Proposition en préparation");
 
         javax.swing.GroupLayout zoneBrouillonLayout = new javax.swing.GroupLayout(zoneBrouillon);
         zoneBrouillon.setLayout(zoneBrouillonLayout);
         zoneBrouillonLayout.setHorizontalGroup(
             zoneBrouillonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(zoneBrouillonLayout.createSequentialGroup()
-                .addGap(47, 47, 47)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(79, Short.MAX_VALUE))
+            .addGap(0, 280, Short.MAX_VALUE)
         );
         zoneBrouillonLayout.setVerticalGroup(
             zoneBrouillonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(zoneBrouillonLayout.createSequentialGroup()
-                .addComponent(jLabel2)
-                .addGap(0, 24, Short.MAX_VALUE))
+            .addGap(0, 40, Short.MAX_VALUE)
         );
 
         getContentPane().add(zoneBrouillon, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 140, 280, 40));
@@ -146,18 +232,30 @@ private final boolean demonstration;
         getContentPane().add(btnValider, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 280, -1, -1));
 
         btnRejouer.setText("Rejouer");
+        btnRejouer.addActionListener(this::btnRejouerActionPerformed);
         getContentPane().add(btnRejouer, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 320, -1, -1));
+
+        jLabel1.setText("Couleurs");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        jLabel2.setText("Proposition en préparation");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRetirerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetirerActionPerformed
-        // TODO add your handling code here:
+       retirer();
     }//GEN-LAST:event_btnRetirerActionPerformed
 
     private void btnValiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnValiderActionPerformed
-        // TODO add your handling code here:
+        valider();
     }//GEN-LAST:event_btnValiderActionPerformed
+
+    private void btnRejouerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRejouerActionPerformed
+ 
+    nouvellePartie();
+    }//GEN-LAST:event_btnRejouerActionPerformed
 
     /**
      * @param args the command line arguments
@@ -193,7 +291,7 @@ private final boolean demonstration;
     private javax.swing.JLabel lblEtat;
     private javax.swing.JLabel lblSecret;
     private javax.swing.JPanel zoneBrouillon;
-    private javax.swing.JPanel zoneCouleur;
+    private javax.swing.JPanel zoneCouleurs;
     private javax.swing.JPanel zonePlateau;
     // End of variables declaration//GEN-END:variables
-}
+
