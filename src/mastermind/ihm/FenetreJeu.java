@@ -331,4 +331,4 @@ private void nouvellePartie() {
     private javax.swing.JPanel zoneCouleurs;
     private javax.swing.JPanel zonePlateau;
     // End of variables declaration//GEN-END:variables
-
+}
