@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package mastermind.modele;
+
 import java.util.Arrays;
 
 /**
@@ -11,7 +12,7 @@ import java.util.Arrays;
  */
 public class Evaluateur {
 
-    public static void evaluer(Combinaison secret, Combinaison proposition) {
+    public static Resultat evaluer(Combinaison secret, Combinaison proposition) {
         int bienPlaces = 0;
         int malPlaces = 0;
         int[] resteSecret = new int[6];
@@ -28,6 +29,10 @@ public class Evaluateur {
                 resteProposition[Combinaison.COULEURS.indexOf(p)]++;
             }
         }
-        
+        for (int c = 0; c < 6; c++) {
+            malPlaces += Math.min(resteSecret[c], resteProposition[c]);
+        }
+
+        return new Resultat(bienPlaces, malPlaces);
     }
 }
