@@ -58,7 +58,19 @@ for (String p : new String[]{"JJOO", "RRRR", "BRRR"}) {
 Essai e = liste.get(1);
 System.out.println(e.getProposition().getCode() + " / "
         + e.getResultat().getBienPlaces() + " / " + e.getResultat().getMalPlaces());
-// est attendu : RRRR / 2 / 0        
+// est attendu : RRRR / 2 / 0  
+
+
+Partie p = new Partie(new Combinaison("RBRV"));
+System.out.println(p.getSecretRevele());                       // ????
+System.out.println(p.proposer("XYZ") + " / " + p.getNombreEssais());     // false / 0
+System.out.println(p.proposer("b r r r") + " / " + p.getNombreEssais()); // true / 1
+
+Partie g = new Partie(new Combinaison("RBRV"));
+for (int i = 0; i < 9; i++) g.proposer("JJOO");
+g.proposer("RBRV");
+System.out.println(g.getEtat() + " / " + g.getNombreEssais() + " / " + g.getSecretRevele());
+System.out.println(g.proposer("JJOO") + " / " + g.getNombreEssais()); // false / 10
     }
     }
 
