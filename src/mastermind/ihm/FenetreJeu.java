@@ -43,7 +43,7 @@ private final boolean demonstration;
         nouvellePartie();
 
         pack();
-        setLocationRelativeTo(null);
+        setLocationRelativeTo(null);}
             private void construireComposants() {
 
         // Construction du plateau
@@ -96,8 +96,8 @@ private final boolean demonstration;
             zoneCouleurs.add(bouton);
         }
     }
-    }
-    }
+    
+    
         private void actualiser() {
 
         int n = partie.getNombreEssais();
@@ -146,6 +146,43 @@ private final boolean demonstration;
             lblEtat.setText("Perdu en " + n + " essais");
         }
     }
+
+private void ajouter(String code) {
+    if (!partie.estTerminee() && brouillon.length() < 4) {
+        brouillon.append(code);
+        actualiser();
+    }
+}
+
+private void retirer() {
+    if (brouillon.length() > 0) {
+        brouillon.deleteCharAt(brouillon.length() - 1);
+        actualiser();
+    }
+}
+
+private void valider() {
+    if (brouillon.length() == 4) {
+        if (partie.proposer(brouillon.toString())) {
+            brouillon.setLength(0);
+            actualiser();
+        }
+    }
+}
+
+private void nouvellePartie() {
+    Combinaison secret;
+
+    if (demonstration) {
+        secret = new Combinaison("RBRV");
+    } else {
+        secret = Combinaison.tirer(new java.util.Random());
+    }
+
+    partie = new Partie(secret);
+    brouillon.setLength(0);
+    actualiser();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
