@@ -208,7 +208,7 @@ private void nouvellePartie() {
         setTitle("Mastermind");
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        zonePlateau.setBackground(new java.awt.Color(51, 255, 102));
+        zonePlateau.setBackground(new java.awt.Color(0, 0, 0));
 
         javax.swing.GroupLayout zonePlateauLayout = new javax.swing.GroupLayout(zonePlateau);
         zonePlateau.setLayout(zonePlateauLayout);
@@ -223,7 +223,7 @@ private void nouvellePartie() {
 
         getContentPane().add(zonePlateau, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 470, 450));
 
-        zoneCouleurs.setBackground(new java.awt.Color(255, 153, 51));
+        zoneCouleurs.setBackground(new java.awt.Color(0, 102, 255));
         zoneCouleurs.setToolTipText("");
 
         javax.swing.GroupLayout zoneCouleursLayout = new javax.swing.GroupLayout(zoneCouleurs);
@@ -239,7 +239,7 @@ private void nouvellePartie() {
 
         getContentPane().add(zoneCouleurs, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, 280, 80));
 
-        zoneBrouillon.setBackground(new java.awt.Color(204, 102, 255));
+        zoneBrouillon.setBackground(new java.awt.Color(153, 153, 153));
 
         javax.swing.GroupLayout zoneBrouillonLayout = new javax.swing.GroupLayout(zoneBrouillon);
         zoneBrouillon.setLayout(zoneBrouillonLayout);
